@@ -60,7 +60,7 @@ img { max-width: 100%; height: auto; display: block; }
 .hero-layout { display: grid; gap: 40px; align-items: center; padding-block: 45px; }
 .identity, .kicker, .project-category, .figure-heading, .dialog-bar, .timeline small, .journal-list time, .journal-list small, .skill-card h4 { font: 500 11px/1.5 var(--mono); letter-spacing: 1.35px; text-transform: uppercase; }
 .identity { color: #84adf4; display: flex; align-items: center; gap: 11px; font-size: 11.5px; letter-spacing: 1.85px; }
-.identity > span { width: 25px; height: 2px; background: #568fff; }
+.identity img { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #56769e; }
 h1 { font-size: clamp(53px, 10.7vw, 79px); line-height: 1.02; letter-spacing: -.063em; font-weight: 650; margin: 18px 0; }
 h1 > span { color: #6498ff; }
 .intro { max-width: 455px; font-size: 16px; line-height: 1.72; color: #afbacd; }
@@ -121,10 +121,13 @@ h3 { font-size: 21px; font-weight: 615; line-height: 1.3; letter-spacing: -.036e
 .card-foot { margin-top: auto; display: flex; gap: 8px; align-items: center; justify-content: space-between; min-height: 52px; border-top: 1px solid var(--line); }
 .card-foot > span { color: #93a4ba; font: 10px var(--mono); }
 .two-column { align-items: start; gap: 28px; }
+.two-column > * { min-width: 0; }
 .two-column h2 { margin-bottom: 19px; }
 .lead { color: #dbe3ef; font-size: clamp(17px, 2vw, 21px); letter-spacing: -.027em; line-height: 1.55; margin-bottom: 14px; }
 .two-column > div > .text-link, .source-links { margin-top: 16px; }
-blockquote { padding: 21px 26px 25px; border-left: 2px solid #547fc4; background: #111a29; border-radius: 0 7px 7px 0; }
+.profile-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.portrait { width: 100%; max-height: 340px; object-fit: cover; object-position: 50% 12%; }
+blockquote { padding: 22px 24px; }
 .quote-mark { color: #6c9ce6; font: 48px/.85 Georgia, serif; }
 blockquote p { color: #d5deec; font-size: 17px; letter-spacing: -.02em; line-height: 1.6; }
 blockquote cite { display: block; font: 11px var(--mono); color: var(--dim); margin-top: 17px; }
