@@ -6,6 +6,50 @@
 
 ---
 
+## Run the portfolio
+
+From the repository root, start a local web server and open [the local preview](http://127.0.0.1:8000/).
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+The site uses HTML, CSS, and browser JavaScript modules. A web server lets the browser load those modules and the shared icon file. There is no package installation or build step.
+
+### Where to make changes
+
+| File | What it controls |
+| --- | --- |
+| `index.html` | The ten sections, project cards, learning timeline, contact links, and searchable page content. The project and journal links also work as ordinary source links before JavaScript loads. |
+| `css/style.css` | Theme colors, typography, responsive grids, focus styles, and reduced-motion behavior. The single-column layout expands at wider screen sizes. |
+| `js/content.js` | Project details, case studies, and journal entries with their evidence links. Add a verified project here and to `projectKeys` to include it in the project index. |
+| `js/script.js` | Menu and dialog behavior, the terminal command list, GitHub updates, processor views, and email drafts. Native dialogs provide keyboard focus containment and Escape handling. |
+| `js/retrieval.js` | The AI Lab prototype. It compares query words with source passages, gives less common words more weight, and returns the highest-scoring match. |
+| `assets/` | Local WebP illustrations and portraits, SVG icons, and the licensed Inter font. |
+
+### How the interactive features work
+
+- **Projects and journal.** Detail views link back to original repositories, decisions, tests, or commits. Journal dates refer to the original published notes. The CampusFlow case studies distinguish Jacob’s work from the shared project.
+- **Terminal.** Commands are looked up in a fixed JavaScript dictionary. The same commands work through the keyboard and quick-command buttons. `clear` resets the transcript and session history.
+- **AI Lab.** Retrieval runs locally over the portfolio text. The interface shows the selected source and matched terms. The README’s future LLM assistant remains a separate development phase.
+- **GitHub.** “Load repository updates” reads `GET /repos/jaagera/{repository}` from the public GitHub REST API. Only this action calls GitHub. Each repository retains a local description and source link during service errors, timeouts, or rate limits.
+- **Contact.** Preparing the form creates an addressed `mailto:` draft. The visitor can open their email app or copy the message. Editing any field invalidates the prepared draft. The visitor sends the message from their mail account.
+
+### Check a change
+
+1. Open the preview at phone and desktop widths. Follow the navigation and use Tab and Escape to operate the mobile menu and dialogs.
+2. Open **All projects**, filter by category, then open a result and its source. Open a case study and follow its implementation commit.
+3. In **Terminal**, try `help`, `projects`, an unknown command, the up arrow, and `clear`.
+4. In **AI Lab**, compare `ticket escalation` with an unrelated term. Inspect the matched terms and the source.
+5. Load GitHub updates, then try again with the browser offline. The verified repository links should remain available.
+6. Prepare an email using a subject containing `&` and a multiline message. Check the recipient and body, edit the form, and prepare the revised draft.
+
+### GitHub Pages
+
+Publish the reviewed site from the repository root. After merging the feature branch, open **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, and select **main / (root)**. Open the address reported by GitHub after deployment and repeat the navigation, asset-loading, and contact checks there. Relative asset paths support a repository-hosted Pages URL.
+
+---
+
 ## 1. PROJECT OVERVIEW
 
 ### Project Name
