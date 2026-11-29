@@ -14,7 +14,14 @@ function initNavigation() {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   }
-  toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  toggle.addEventListener("click", () => {
+    const open = !nav.classList.contains("open");
+    setMenu(open);
+    if (open) links[0].focus();
+  });
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget) && event.relatedTarget !== toggle) setMenu(false);
+  });
   nav.addEventListener("click", event => {
     const link = event.target.closest("a");
     if (!link) return;
@@ -97,6 +104,14 @@ function initDialogs() {
 
 function initProjectViews() {
   const detailDialog = select("#detail-dialog");
+  for (const link of document.querySelectorAll("a[data-detail]")) {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.setAttribute("aria-controls", detailDialog.id);
+    if (link.classList.contains("detail-link")) {
+      const action = link.firstChild.textContent.trim();
+      link.setAttribute("aria-label", action + " – " + details[link.dataset.detail].title);
+    }
+  }
   document.addEventListener("click", event => {
     const link = event.target.closest("a[data-detail]");
     if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -145,6 +160,8 @@ function initProjectViews() {
       const link = document.createElement("a");
       link.href = entry.links[0][1];
       link.dataset.detail = key;
+      link.setAttribute("aria-haspopup", "dialog");
+      link.setAttribute("aria-controls", detailDialog.id);
       link.append(name, element("span", "→"));
       return link;
     });
@@ -280,8 +297,19 @@ function initContact() {
   const email = select("#contact-email").href;
   let draft = "";
   submit.disabled = false;
+  function showFieldError(field) {
+    const error = document.getElementById(field.getAttribute("aria-describedby"));
+    error.textContent = field.validationMessage;
+    if (field.validity.valid) field.removeAttribute("aria-invalid");
+    else field.setAttribute("aria-invalid", "true");
+  }
+  form.addEventListener("invalid", event => showFieldError(event.target), true);
   form.addEventListener("input", event => {
-    if (event.target.setCustomValidity) event.target.setCustomValidity("");
+    const field = event.target;
+    if (field.required) {
+      field.setCustomValidity(field.value && !field.value.trim() ? "Please enter a value for this field." : "");
+      if (field.hasAttribute("aria-invalid")) showFieldError(field);
+    }
     draft = "";
     select("#open-email").removeAttribute("href");
     actions.hidden = true;
@@ -322,6 +350,7 @@ function initContact() {
   });
 }
 
+select("#copyright-year").textContent = new Date().getFullYear();
 initNavigation();
 initDialogs();
 initProjectViews();

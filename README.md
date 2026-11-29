@@ -255,6 +255,7 @@ Present technical competencies in a structured and understandable manner.
 - SQL.
 - HTML5.
 - CSS3.
+- Go.
 
 **Software Engineering**
 
