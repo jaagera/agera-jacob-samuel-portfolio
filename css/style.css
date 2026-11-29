@@ -51,7 +51,7 @@ img { max-width: 100%; height: auto; display: block; }
 .menu-toggle { display: grid; align-content: center; justify-content: center; gap: 5px; width: 42px; height: 42px; padding: 5px; background: transparent; border: 1px solid var(--line); border-radius: 5px; }
 .menu-toggle span { width: 17px; height: 1.5px; background: #c5d2e4; }
 .main-nav { display: none; }
-.main-nav.open { position: absolute; top: 100%; left: 0; right: 0; display: flex; align-items: stretch; flex-direction: column; background: #101824; border-bottom: 1px solid var(--line); padding: 10px 5.75% 15px; }
+.main-nav.open { position: absolute; top: 100%; max-height: calc(100dvh - 65px); overflow-y: auto; left: 0; right: 0; display: flex; align-items: stretch; flex-direction: column; background: #101824; border-bottom: 1px solid var(--line); padding: 10px 5.75% 15px; }
 .main-nav a { font-size: 14px; color: #b4bfd0; font-weight: 490; padding: 10px; position: relative; }
 .main-nav a:hover, .main-nav a.active { color: var(--white); }
 .main-nav a.active::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); margin-right: 7px; vertical-align: 3px; }
@@ -234,6 +234,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .header-inner { min-height: 70px; }
   .menu-toggle { display: none; }
   .main-nav, .main-nav.open { position: static; display: flex; align-items: center; flex-direction: row; gap: clamp(10px, 1.8vw, 28px); border: 0; padding: 0; background: none; }
+  .main-nav.open { max-height: none; overflow: visible; }
   .main-nav a { padding: 12px 0; font-size: 13px; }
   .hero-layout { grid-template-areas: "heading portrait" "details portrait"; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); column-gap: clamp(24px, 4vw, 75px); padding-block: clamp(32px, 3vw, 48px); }
   .hero-heading { align-self: end; }
@@ -284,6 +285,16 @@ body:has(dialog[open]) { overflow: hidden; }
   :focus-visible { outline: 3px solid white; }
 }
 @media (forced-colors: active) {
+  :root { color-scheme: light dark; }
+  :root, body * { color: inherit !important; background-color: transparent !important; }
+  :root, .site-header, .main-nav.open, .dialog, .dialog-bar { color: CanvasText !important; background-color: Canvas !important; }
+  a[href] { color: LinkText !important; }
+  button, summary, select { color: ButtonText !important; }
+  button, select { background-color: ButtonFace !important; }
+  input, textarea { color: FieldText !important; background-color: Field !important; }
+  :disabled { color: GrayText !important; }
+  .menu-toggle span { background-color: ButtonText !important; }
+  .hero::before { background-image: none; }
   :focus-visible { outline: 3px solid Highlight; }
   .main-nav a.active { text-decoration: underline; }
   .contact-form [aria-invalid="true"] { border-style: dashed; }
