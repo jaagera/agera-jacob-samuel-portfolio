@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: agera-jacob-samuel-portfolio
+    runtime: static
+    buildCommand: mkdir -p dist && cp -R index.html css js assets dist/
+    staticPublishPath: ./dist
+    autoDeployTrigger: commit

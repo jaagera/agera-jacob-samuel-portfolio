@@ -44,9 +44,26 @@ The site uses HTML, CSS, and browser JavaScript modules. A web server lets the b
 5. Load GitHub updates, then try again with the browser offline. The verified repository links should remain available.
 6. Prepare an email using a subject containing `&` and a multiline message. Check the recipient and body, edit the form, and prepare the revised draft.
 
-### GitHub Pages
+### Deploy to Render
 
-Publish the reviewed site from the repository root. After merging the feature branch, open **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, and select **main / (root)**. Open the address reported by GitHub after deployment and repeat the navigation, asset-loading, and contact checks there. Relative asset paths support a repository-hosted Pages URL.
+The repository includes a `render.yaml` Blueprint for one free Static Site. Sign in to your Render Hobby workspace, choose **New → Blueprint**, connect `jaagera/agera-jacob-samuel-portfolio`, and select the `feat/engineering-portfolio` branch. Use `render.yaml` as the Blueprint path, review the Static Site, and click **Deploy Blueprint**. [Render Dashboard](https://dashboard.render.com/)
+
+For a manual deployment, choose **New → Static Site** and enter these settings.
+
+| Setting | Value |
+| --- | --- |
+| Site name | `agera-jacob-samuel-portfolio` |
+| Repository | `https://github.com/jaagera/agera-jacob-samuel-portfolio` |
+| Branch | `feat/engineering-portfolio` |
+| Root directory | Leave blank to use the repository root |
+| Build command | `mkdir -p dist && cp -R index.html css js assets dist/` |
+| Publish directory | `./dist` |
+| Environment variables | None. Leave this section empty. |
+| Auto-deploy | On commit |
+
+Render serves the published files over HTTPS. Static Sites have no compute-plan selector or start command. The build command copies the public website into `dist/`. The GitHub integration uses public endpoints, the AI Lab runs in the browser, and the contact form opens an email draft.
+
+After the deploy shows **Live**, open the `onrender.com` address Render displays. Check the homepage illustration, About portrait, project dialogs, and email draft on that address. Static sites use the workspace’s included monthly bandwidth and build minutes. [Render Static Sites](https://render.com/docs/static-sites)
 
 ---
 
@@ -798,7 +815,7 @@ The first version must use technologies appropriate for an advanced beginner who
 | JavaScript   | Client-side functionality     |
 | Git          | Version control               |
 | GitHub       | Repository hosting            |
-| GitHub Pages | Initial deployment            |
+| Render Static Site | Initial deployment      |
 
 ### Future Technologies
 
@@ -1100,7 +1117,7 @@ Development must follow these phases.
 - Document architecture.
 - Document setup instructions.
 - Prepare deployment.
-- Deploy using GitHub Pages initially.
+- Deploy the portfolio as a free Render Static Site.
 - Verify the live website.
 - Update GitHub repository information.
 
