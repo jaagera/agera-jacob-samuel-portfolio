@@ -46,14 +46,14 @@ The site uses HTML, CSS, and browser JavaScript modules. A web server lets the b
 
 ### Deploy to Render
 
-The repository includes a `render.yaml` Blueprint for one free Static Site. Sign in to your Render Hobby workspace, choose **New → Blueprint**, connect `jaagera/agera-jacob-samuel-portfolio`, and select the `feat/engineering-portfolio` branch. Use `render.yaml` as the Blueprint path, review the Static Site, and click **Deploy Blueprint**. [Render Dashboard](https://dashboard.render.com/)
+The repository includes a `render.yaml` Blueprint for one free Static Site. Sign in to your Render Hobby workspace, choose **New → Blueprint**, connect `jaagera/portfolio`, and select the `feat/engineering-portfolio` branch. Use `render.yaml` as the Blueprint path, review the Static Site, and click **Deploy Blueprint**. [Deploy this branch on Render](https://render.com/deploy?repo=https://github.com/jaagera/portfolio/tree/feat/engineering-portfolio)
 
 For a manual deployment, choose **New → Static Site** and enter these settings.
 
 | Setting | Value |
 | --- | --- |
 | Site name | `agera-jacob-samuel-portfolio` |
-| Repository | `https://github.com/jaagera/agera-jacob-samuel-portfolio` |
+| Repository | `https://github.com/jaagera/portfolio` |
 | Branch | `feat/engineering-portfolio` |
 | Root directory | Leave blank to use the repository root |
 | Build command | `mkdir -p dist && cp -R index.html css js assets dist/` |
